@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Braden Jackman — CV</title>
+    <meta
+      name="description"
+      content="Curriculum vitae for Braden Jackman, Senior Engineer — Private Cloud and Hosting."
+    />
+    <link rel="stylesheet" href="vendor/patternfly.min.css" />
+    <link rel="stylesheet" href="vendor/patternfly-addons.css" />
+    <link rel="stylesheet" href="css/resume.css" />
+  </head>
+  <body>
+    <div class="resume-shell">
+      <header class="resume-toolbar no-print">
+        <button type="button" class="pf-v6-c-button pf-m-primary" id="print-btn">
+          Print / Save PDF
+        </button>
+        <span class="resume-source-hint">Source: <code>cv.md</code></span>
+      </header>
+
+      <main class="resume-main" id="main-content">
+        <article class="resume-doc" id="resume" aria-busy="true" aria-live="polite">
+          <div class="resume-loading" id="resume-loading">Loading CV…</div>
+          <div class="pf-v6-c-content resume-content" id="resume-content" hidden></div>
+        </article>
+      </main>
+    </div>
+
+    <script src="vendor/marked.min.js"></script>
+    <script src="js/resume.js"></script>
+  </body>
+</html>
