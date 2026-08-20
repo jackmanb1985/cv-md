@@ -291,6 +291,8 @@ body {
     background: #fff !important;
     color: #000 !important;
     font-size: 10pt;
+    height: auto !important;
+    min-height: 0 !important;
   }
 
   .no-print {
@@ -298,18 +300,23 @@ body {
   }
 
   .resume-shell,
-  .resume-main {
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    min-height: 0;
+  .resume-main,
+  .resume-doc,
+  .resume-content {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
   }
 
   .resume-doc {
     border: none !important;
     border-radius: 0 !important;
     box-shadow: none !important;
-    padding: 0 !important;
     background: transparent !important;
   }
 
@@ -322,6 +329,8 @@ body {
     margin-bottom: 10pt;
     padding-bottom: 6pt;
     border-bottom-color: #151515;
+    break-inside: avoid;
+    break-after: avoid-page;
   }
 
   .resume-header h1 {
@@ -345,8 +354,11 @@ body {
     text-decoration: none !important;
   }
 
+  /* Sections may span pages — do not keep whole section together */
   .resume-section-block {
     margin-top: 10pt;
+    break-inside: auto;
+    page-break-inside: auto;
   }
 
   .resume-section-block > h2 {
@@ -355,16 +367,38 @@ body {
     border-bottom-color: #c7c7c7;
     color: #151515 !important;
     font-size: 11pt;
+    break-after: avoid;
+    page-break-after: avoid;
   }
 
+  /* Keep job title + meta with the start of bullets; allow long roles to split */
   .resume-entry {
     margin-bottom: 8pt;
-    break-inside: avoid;
+    break-inside: auto;
+    page-break-inside: auto;
   }
 
   .resume-entry h3 {
     font-size: 10.5pt;
     color: #151515 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .resume-meta {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .resume-entry li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .resume-skills.pf-v6-c-label-group,
+  .resume-skills .pf-v6-c-label-group__list {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .resume-skills .pf-v6-c-label {
@@ -381,9 +415,5 @@ body {
 
   a[href]::after {
     content: none !important;
-  }
-
-  .resume-section-block {
-    break-inside: avoid;
   }
 }
